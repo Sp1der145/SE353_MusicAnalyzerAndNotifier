@@ -61,7 +61,8 @@ if (!empty($me['email'])) {
     }
 }
 
-// Keep tokens in the session only
+// Keep tokens in the session only 
+// MAYBE A PROBLEM: If the user logs out, the access token will be lost and they will have to log in again.
 $_SESSION['spotify'] = [
     'access_token' => $tokens['access_token'],
     'refresh_token' => $tokens['refresh_token'] ?? null,

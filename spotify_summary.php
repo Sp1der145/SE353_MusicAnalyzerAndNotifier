@@ -3,7 +3,7 @@ session_start();
 $config = require 'config.php';
 require 'spotify.php';
 
-if (empty($_SESSION['access_token'])) {
+if (empty($_SESSION['spotify']['access_token'])) {
     header('Location: index.php');
     exit;
 }
@@ -74,15 +74,15 @@ $sections = ['Top Songs' => $tracks, 'Top Artists' => $artists];
 
   <nav>
     <a href="index.php">Home</a>
-    <a href="summary.php">My Summary</a>
+    <a href="spotify_summary.php">My Summary</a>
     <a href="information.php">Information</a>
     <a href="contact.php">Contact</a>
   </nav>
 
   <main>
-    <h1><?= htmlspecialchars($_SESSION['display_name'] ?? 'Spotify user') ?>'s Summary</h1>
+    <h1><?= htmlspecialchars($_SESSION['spotify']['display_name'] ?? 'Spotify user') ?>'s Summary</h1>
 
-    <form method="get" action="summary.php">
+    <form method="get" action="spotify_summary.php">
       <label>Time period
         <select name="period">
           <?php foreach (SPOTIFY_PERIODS as $value => $label): ?>
