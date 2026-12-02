@@ -58,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <span class="brand">Music Analyzer</span>
         <nav>
             <a href="index.php">Home</a>
-            <a href="information.html">Information</a>
+            <a href="spotify_summary.php">My Summary</a>
+            <a href="information.php">Information</a>
             <a href="contact.html">Contact</a>
             <a href="signup.php">Sign Up</a>
             <a href="account.php" aria-current="page">My Account</a>

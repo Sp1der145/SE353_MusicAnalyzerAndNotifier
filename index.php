@@ -33,7 +33,7 @@ $signedUp = EMAIL_FREQUENCIES[$_GET['signed_up'] ?? ''] ?? null;
         <nav>
             <a href="index.php" aria-current="page">Home</a>
             <a href="spotify_summary.php">My Summary</a>
-            <a href="information.html">Information</a>
+            <a href="information.php">Information</a>
             <a href="contact.html">Contact</a>
             <a href="signup.php">Sign Up</a>
             <a href="account.php">My Account</a>

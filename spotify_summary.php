@@ -107,20 +107,14 @@ $displayName =
 
 <header class="topbar">
     <span class="brand">Music Analyzer</span>
-
-    <nav>
-        <a href="index.php">Home</a>
-        <a href="spotify_summary.php"
-           aria-current="page">
-            My Summary
-        </a>
-        <a href="information.html">
-            Information
-        </a>
-        <a href="contact.html">
-            Contact
-        </a>
-    </nav>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="spotify_summary.php" aria-current="page">My Summary</a>
+            <a href="information.php">Information</a>
+            <a href="contact.html">Contact</a>
+            <a href="signup.php">Sign Up</a>
+            <a href="account.php">My Account</a>
+        </nav>
 </header>
 
 <main>
