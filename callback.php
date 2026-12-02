@@ -79,5 +79,5 @@ $_SESSION['spotify'] = [
 
 $_SESSION['display_name'] = $me['display_name'] ?? 'Spotify user';
 
-header('Location: index.php');
+header('Location: spotify_summary.php');
 exit;

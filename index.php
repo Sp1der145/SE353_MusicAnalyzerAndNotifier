@@ -29,6 +29,7 @@ $loggedOut = isset($_GET['logged_out']);
         <span class="brand">Music Analyzer</span>
         <nav>
             <a href="index.php" aria-current="page">Home</a>
+            <a href="spotify_summary.php">My Summary</a>
             <a href="information.html">Information</a>
             <a href="contact.html">Contact</a>
         </nav>
@@ -52,13 +53,13 @@ $loggedOut = isset($_GET['logged_out']);
 
             <?php if ($spotifyConnected): ?>
                 <p class="success">
-                    ✓ Spotify Connected
+                    ✓ Spotify Successfully Connected
                 </p>
             <?php endif; ?>
 
             <?php if ($appleConnected): ?>
                 <p class="success">
-                    ✓ Apple Music Connected
+                    ✓ Apple Music Successfully Connected
                 </p>
             <?php endif; ?>
 

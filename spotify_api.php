@@ -1,7 +1,5 @@
 <?php
 
-session_start();
-
 function spotifyRequest($endpoint)
 {
     $ch = curl_init(
@@ -20,7 +18,16 @@ function spotifyRequest($endpoint)
     $response = curl_exec($ch);
     curl_close($ch);
 
-    return json_decode($response, true);
+    $data = json_decode($response, true);
+    if (isset($data['error']))
+    {
+        echo '<pre>';
+        print_r($data);
+        echo '</pre>';
+        exit;
+    }
+
+    return $data;
 }
 
 function getSpotifyTopSongs()
@@ -43,7 +50,7 @@ function getSpotifyTopAlbums()
 
     $albums = [];
 
-    foreach ($tracks['items'] as $track)
+    foreach (($tracks['items'] ?? []) as $track)
     {
         $albums[] = $track['album']['name'];
     }
