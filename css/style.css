@@ -193,6 +193,74 @@ main {
 }
 
 /* =========================
+   SIGNUP FORM
+========================= */
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.signup-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.signup-form input,
+.signup-form select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid #c9cfda;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+    outline: 2px solid #3b4458;
+    outline-offset: 1px;
+}
+
+.signup-form button {
+    padding: 12px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #1f2430;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.signup-form button:hover {
+    background: #3b4458;
+}
+
+.signup-form button.secondary {
+    color: #1f2430;
+    background: #fff;
+    border: 1px solid #c9cfda;
+}
+
+.signup-form button.secondary:hover {
+    background: #f2f4f7;
+}
+
+.signout-form {
+    margin-top: 18px;
+}
+
+.notice a {
+    color: #1f2430;
+}
+
+/* =========================
    NOTICE
 ========================= */
 

@@ -12,6 +12,9 @@ $error = $errors[$_GET['error'] ?? ''] ?? null;
 $spotifyConnected = !empty($_SESSION['spotify']);
 $appleConnected   = !empty($_SESSION['apple_music']);
 $loggedOut = isset($_GET['logged_out']);
+
+require_once __DIR__ . '/db.php';
+$signedUp = EMAIL_FREQUENCIES[$_GET['signed_up'] ?? ''] ?? null;
 ?>
 
 <!DOCTYPE html>
@@ -32,6 +35,8 @@ $loggedOut = isset($_GET['logged_out']);
             <a href="spotify_summary.php">My Summary</a>
             <a href="information.html">Information</a>
             <a href="contact.html">Contact</a>
+            <a href="signup.php">Sign Up</a>
+            <a href="account.php">My Account</a>
         </nav>
     </header>
 
@@ -61,6 +66,10 @@ $loggedOut = isset($_GET['logged_out']);
                 <p class="success">
                     ✓ Apple Music Successfully Connected
                 </p>
+            <?php endif; ?>
+
+            <?php if ($signedUp): ?>
+                <p class="success">You're signed up! We'll email you <?= htmlspecialchars(strtolower($signedUp)) ?>.</p>
             <?php endif; ?>
 
             <?php if ($loggedOut): ?>
