@@ -1,48 +1,93 @@
 <?php
 
-session_start();
-
 function appleRequest($endpoint)
 {
-    $config = require 'apple_config.php';
+    $rows = [];
 
-    $ch = curl_init(
-        $config['api_base'] . ltrim($endpoint, '/')
-    );
+    $csvPath = __DIR__ . '/apple_data.csv';
 
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' .
-            $_SESSION['apple_music']['developer_token'],
+    if (($handle = fopen($csvPath, 'r')) !== false)
+    {
+        $header = fgetcsv($handle);
+        while (($data = fgetcsv($handle)) !== false)
+        {
+            
+            if (
+                empty(array_filter($data))
+            )
+            {
+                continue;
+            }
 
-            'Music-User-Token: ' .
-            $_SESSION['apple_music']['music_user_token']
-        ]
-    ]);
+            if (
+                count($data) !== count($header)
+            )
+            {
+                continue;
+            }
 
-    $response = curl_exec($ch);
-    curl_close($ch);
+            $rows[] = array_combine(
+                $header,
+                $data
+            );
+        }
 
-    return json_decode($response, true);
+        fclose($handle);
+    }
+    return $rows;
 }
+// What the real apple API would return 
+// function appleRequest($endpoint)
+// {
+//     $config = require 'apple_config.php';
+
+//     $ch = curl_init(
+//         $config['api_base'] . ltrim($endpoint, '/')
+//     );
+
+//     curl_setopt_array($ch, [
+//         CURLOPT_RETURNTRANSFER => true,
+//         CURLOPT_HTTPHEADER => [
+//             'Authorization: Bearer ' .
+//             $_SESSION['apple_music']['developer_token'],
+
+//             'Music-User-Token: ' .
+//             $_SESSION['apple_music']['music_user_token']
+//         ]
+//     ]);
+
+//     $response = curl_exec($ch);
+//     curl_close($ch);
+
+//     return json_decode($response, true);
+// }
 
 function getAppleTopSongs()
 {
-    return appleRequest('me/recent/played/tracks');
-}
+    $rows = appleRequest('');
 
-function getAppleLibrarySongs()
-{
-    return appleRequest('me/library/songs');
-}
-
-function getAppleLibraryAlbums()
-{
-    return appleRequest('me/library/albums');
+    return array_filter(
+        $rows,
+        fn($row) => $row['type'] === 'song'
+    );
 }
 
 function getAppleLibraryArtists()
 {
-    return appleRequest('me/library/artists');
+    $rows = appleRequest('');
+
+    return array_filter(
+        $rows,
+        fn($row) => $row['type'] === 'artist'
+    );
+}
+
+function getAppleLibraryAlbums()
+{
+    $rows = appleRequest('');
+
+    return array_filter(
+        $rows,
+        fn($row) => $row['type'] === 'album'
+    );
 }
