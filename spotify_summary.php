@@ -81,6 +81,18 @@ $displayName =
             font-weight: bold;
         }
 
+        .item-title a
+        {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .item-title a:hover
+        {
+            color: #1DB954;
+            text-decoration: underline;
+        }
+
         .item-detail
         {
             color: #666;
@@ -148,7 +160,11 @@ Top Songs
 <li>
 
 <div class="item-title">
-    <?= htmlspecialchars($song['name']) ?>
+    <a href="<?= htmlspecialchars($song['external_urls']['spotify']) ?>"
+       target="_blank"
+       rel="noopener noreferrer">
+        <?= htmlspecialchars($song['name']) ?>
+    </a>
 </div>
 
 <div class="item-detail">
@@ -178,7 +194,11 @@ Top Artists
 <li>
 
 <div class="item-title">
-    <?= htmlspecialchars($artist['name']) ?>
+    <a href="<?= htmlspecialchars($artist['external_urls']['spotify']) ?>"
+       target="_blank"
+       rel="noopener noreferrer">
+        <?= htmlspecialchars($artist['name']) ?>
+    </a>
 </div>
 
 </li>
