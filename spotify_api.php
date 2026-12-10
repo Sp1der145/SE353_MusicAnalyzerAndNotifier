@@ -30,23 +30,31 @@ function spotifyRequest($endpoint)
     return $data;
 }
 
-function getSpotifyTopSongs()
+function getSpotifyTopSongs(
+    $range = 'short_term'
+)
 {
     return spotifyRequest(
-        'me/top/tracks?limit=10'
+        'me/top/tracks?limit=10&time_range=' .
+        $range
     );
 }
 
-function getSpotifyTopArtists()
+function getSpotifyTopArtists(
+    $range = 'short_term'
+)
 {
     return spotifyRequest(
-        'me/top/artists?limit=10'
+        'me/top/artists?limit=10&time_range=' .
+        $range
     );
 }
 
-function getSpotifyTopAlbums()
+function getSpotifyTopAlbums(
+    $range = 'short_term'
+)
 {
-    $tracks = getSpotifyTopSongs();
+    $tracks = getSpotifyTopSongs($range);
 
     $albums = [];
 
